@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet"><link rel="stylesheet" href="styles.css?v=4">
+  <title>RentalX | Book a Car</title>
+</head>
+<body data-page="rent">
+  <header id="site-header"></header>
+  <main>
+    <section class="page-hero"><div class="section__container"><span class="eyebrow">BOOK YOUR CAR</span><h1>Complete your rental in one guided flow</h1><p>Select dates and a car, provide customer details, choose pickup or home delivery, then submit your preferred payment method.</p></div></section>
+
+    <section class="section__container booking-search">
+      <div class="section-heading"><span class="eyebrow">STEP 1</span><h2>Dates and car filters</h2></div>
+      <div class="form-grid form-grid--4">
+        <div class="form-group"><label for="pickup-date">Pickup date</label><input type="date" id="pickup-date" name="pickupDate" form="booking-form" required></div>
+        <div class="form-group"><label for="return-date">Return date</label><input type="date" id="return-date" name="returnDate" form="booking-form" required></div>
+        <div class="form-group"><label for="filter-city">Pickup city</label><select id="filter-city"><option value="">All cities</option></select></div>
+        <div class="form-group"><label for="filter-price">Maximum daily price</label><input type="range" id="filter-price" min="6000" max="35000" value="35000" step="1000"></div>
+        <div class="form-group"><label for="filter-brand">Brand</label><select id="filter-brand"><option value="">All brands</option></select></div>
+        <div class="form-group"><label for="filter-transmission">Transmission</label><select id="filter-transmission"><option value="">All transmissions</option></select></div>
+        <div class="form-group"><label for="filter-fuel">Fuel type</label><select id="filter-fuel"><option value="">All fuel types</option></select></div>
+        <div class="form-group"><label for="filter-seats">Seats</label><select id="filter-seats"><option value="">Any seating</option></select><select id="filter-availability" hidden><option value="">All</option></select></div>
+      </div>
+      <p id="rentalx-build-marker" style="margin:10px 0 0;font-size:.82rem;color:#6b6880">Loading RentalX build…</p>
+      <div class="cars-grid compact-cars" id="rent-car-grid"></div>
+    </section>
+
+    <section class="section__container booking-layout" id="booking-details">
+      <div class="booking-main">
+        <div class="selected-car-panel" id="selected-car-panel"><div class="empty-inline"><i class="ri-car-line"></i><div><strong>No car selected</strong><p>Select an available car above to continue.</p></div></div></div>
+        <div class="availability-box"><h3>Unavailable dates for selected car</h3><div id="availability-calendar"><span>Select a car to view its availability calendar.</span></div></div>
+
+        <form id="booking-form" class="booking-form">
+          <section class="form-section"><div class="form-section__heading"><span>2</span><div><h2>Customer details</h2><p>All required identity details are validated before booking.</p></div></div>
+            <div class="form-grid form-grid--2">
+              <div class="form-group"><label for="customer-name">Full name</label><input id="customer-name" name="customerName" required></div>
+              <div class="form-group"><label for="customer-email">Email address</label><input type="email" id="customer-email" name="customerEmail" required></div>
+              <div class="form-group"><label for="customer-phone">Pakistan mobile number</label><input id="customer-phone" name="customerPhone" placeholder="03001234567" required></div>
+              <div class="form-group"><label for="emergency-contact">Emergency contact</label><input id="emergency-contact" name="emergencyContact" placeholder="03001234567" required></div>
+              <div class="form-group"><label for="customer-cnic">CNIC</label><input id="customer-cnic" name="customerCnic" placeholder="35202-1234567-1" required></div>
+              <div class="form-group"><label for="customer-license">Driving licence number</label><input id="customer-license" name="customerLicense" required></div>
+            </div>
+          </section>
+
+          <section class="form-section"><div class="form-section__heading"><span>3</span><div><h2>Pickup or home delivery</h2><p>Pay-on-pickup bookings must be collected from a showroom.</p></div></div>
+            <div class="form-group"><label for="showroom-id">Source / pickup showroom</label><select id="showroom-id" name="showroomId" required></select></div>
+            <div class="choice-grid">
+              <label class="choice-card"><input type="radio" name="deliveryOption" value="showroom_pickup" checked><span><i class="ri-building-line"></i><strong>Showroom pickup</strong><small>Collect the car from the selected showroom.</small></span></label>
+              <label class="choice-card"><input type="radio" name="deliveryOption" value="home_delivery"><span><i class="ri-truck-line"></i><strong>Home delivery</strong><small>Available after advance-payment verification.</small></span></label>
+            </div>
+            <div id="delivery-fields" class="conditional-panel" hidden>
+              <div class="alert alert--info"><i class="ri-information-line"></i>Home delivery is available after successful verification of the required advance payment.</div>
+              <div class="form-grid form-grid--2">
+                <div class="form-group"><label for="delivery-address">Complete address</label><input id="delivery-address" name="deliveryAddress"></div>
+                <div class="form-group"><label for="delivery-city">City</label><select id="delivery-city" name="deliveryCity"></select></div>
+                <div class="form-group"><label for="delivery-area">Area</label><input id="delivery-area" name="deliveryArea"></div>
+                <div class="form-group"><label for="delivery-landmark">Nearby landmark</label><input id="delivery-landmark" name="deliveryLandmark"></div>
+                <div class="form-group"><label for="postal-code">Postal code</label><input id="postal-code" name="postalCode"></div>
+                <div class="form-group"><label for="preferred-delivery-time">Preferred delivery time</label><input type="time" id="preferred-delivery-time" name="preferredDeliveryTime"></div>
+                <div class="form-group full-width"><label for="delivery-instructions">Additional instructions</label><textarea id="delivery-instructions" name="deliveryInstructions" rows="3"></textarea></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="form-section"><div class="form-section__heading"><span>4</span><div><h2>Payment method</h2><p>Advance payments remain pending until administrator verification.</p></div></div>
+            <div class="form-group"><label for="payment-method">Select payment method</label><select id="payment-method" name="paymentMethod" required><option value="">Choose a payment method</option><option value="jazzcash">JazzCash</option><option value="easypaisa">Easypaisa</option><option value="bank_transfer">Bank Transfer</option><option value="pay_on_pickup">Pay at Showroom / Pay on Pickup</option></select></div>
+            <div id="payment-fields" class="conditional-panel"></div>
+            <div class="alert alert--warning"><i class="ri-shield-check-line"></i>Payment submission is never treated as verified automatically. An administrator must approve JazzCash, Easypaisa, or bank-transfer evidence.</div>
+          </section>
+
+          <button type="submit" class="btn btn__primary btn--large"><i class="ri-check-line"></i> Confirm Booking</button>
+        </form>
+      </div>
+      <aside class="booking-summary sticky" id="booking-summary"><h3>Booking Summary</h3><p>Select a car and valid dates to calculate the total.</p></aside>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="footer-bottom">© 2026 RentalX. Project demonstration.</div></footer>
+  <script src="core.js?v=4"></script><script src="data.js?v=4"></script><script src="auth.js?v=4"></script><script src="rentalx-app-v4.js?v=4"></script>
+</body>
+</html>
